@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo – Estudiantes y recién egresados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-mobile">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="mobile-shell">
+    <!-- Encabezado común -->
+    <header class="site-header" role="banner">
+      <div class="header-top">
+        <a href="index.html" class="brand" aria-label="Conecta Empleo, inicio">
+          <svg class="icon-brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/>
+          </svg>
+          <span class="brand-name">Conecta Empleo</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-header-bell" aria-label="Notificaciones, 2 alertas nuevas">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="avatar-btn" aria-label="Perfil de usuario: Camila Torres">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2316A34A'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='15' font-weight='bold'%3ECT%3C/text%3E%3C/svg%3E"
+              alt="Avatar de Camila Torres"
+              width="36"
+              height="36"
+            >
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas de navegación entre segmentos -->
+      <nav class="segment-tabs" aria-label="Navegación por perfil de usuario">
+        <a href="index.html" class="segment-tab is-active" aria-current="page">Estudiante</a>
+        <a href="profesional.html" class="segment-tab">Profesional</a>
+        <a href="cambio-sector.html" class="segment-tab">Cambio de sector</a>
+      </nav>
+    </header>
+
+    <main id="contenido-principal" class="mobile-main">
+      <h1 class="sr-only">Panel para estudiantes universitarios y recién egresados</h1>
+
+      <!-- Buscador y filtros -->
+      <section class="search-section" aria-label="Buscador de prácticas y ofertas">
+        <form class="search-box" id="student-search-form" role="search">
+          <label for="student-search-input" class="sr-only">Buscar prácticas u ofertas</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5 1.49-1.49-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+          </svg>
+          <input
+            type="search"
+            id="student-search-input"
+            class="search-input"
+            placeholder="Buscar prácticas u ofertas..."
+            aria-label="Buscar prácticas u ofertas"
+          >
+        </form>
+
+        <div class="chip-group" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="chip is-selected" data-filter="Prácticas" aria-pressed="true">Prácticas</button>
+          <button type="button" class="chip" data-filter="Remoto" aria-pressed="false">Remoto</button>
+          <button type="button" class="chip" data-filter="Lima" aria-pressed="false">Lima</button>
+        </div>
+        <p id="filter-status" class="status-note" aria-live="polite">Filtros activos: Prácticas</p>
+      </section>
+
+      <!-- Tarjeta Mi perfil -->
+      <section class="card" aria-labelledby="perfil-heading">
+        <div class="card-header-row">
+          <h2 id="perfil-heading" class="card-title">Mi perfil</h2>
+          <span id="profile-percent" class="percent-badge">80% completado</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          id="profile-progressbar"
+          aria-labelledby="perfil-heading"
+          aria-valuenow="80"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="progress-fill" id="profile-progress-fill" style="width: 80%;"></div>
+        </div>
+
+        <p class="card-subtext">Completa tu perfil para destacar ante reclutadores de prácticas.</p>
+
+        <button type="button" class="btn btn-primary btn-full" id="btn-import-cv">
+          Importar CV
+        </button>
+        <p id="cv-feedback" class="feedback-msg feedback-success" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- Tarjeta Sugerido por IA -->
+      <section class="card card-ai" aria-labelledby="ia-student-heading">
+        <div class="ai-badge-row">
+          <span class="ai-badge">🤖 Sugerido por IA</span>
+          <button
+            type="button"
+            class="link-btn"
+            id="btn-student-why"
+            aria-expanded="false"
+            aria-controls="student-why-panel"
+          >
+            ¿Por qué?
+          </button>
+        </div>
+
+        <h2 id="ia-student-heading" class="card-title">Impulsa tu empleabilidad</h2>
+
+        <p class="ai-line"><strong>Te falta:</strong> Excel, SQL</p>
+        <p class="ai-line">
+          <a href="#curso-analisis" class="course-link" id="btn-course-link">
+            Curso recomendado: Análisis de Datos &rarr;
+          </a>
+        </p>
+
+        <div id="student-why-panel" class="info-box" hidden>
+          <p><strong>Explicación de la IA:</strong> Basado en tu carrera y en 12 ofertas que guardaste.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-ai-accept" aria-label="Aceptar recomendación de IA">
+            ✔ Aceptar
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-ai-discard" aria-label="Descartar recomendación de IA">
+            ✖ Descartar
+          </button>
+        </div>
+
+        <p id="ai-student-feedback" class="feedback-msg" role="status" aria-live="polite" hidden></p>
+
+        <div class="card-footer-link">
+          <button
+            type="button"
+            class="link-btn"
+            id="btn-edit-interests"
+            aria-expanded="false"
+            aria-controls="student-interests-panel"
+          >
+            Editar intereses
+          </button>
+        </div>
+
+        <div id="student-interests-panel" class="inline-panel" hidden>
+          <p class="panel-title">Elige tus áreas de interés:</p>
+          <div class="checkbox-list">
+            <label class="check-item"><input type="checkbox" checked value="Análisis de Datos"> Análisis de Datos</label>
+            <label class="check-item"><input type="checkbox" checked value="Desarrollo Web"> Desarrollo Web</label>
+            <label class="check-item"><input type="checkbox" value="Marketing Digital"> Marketing Digital</label>
+            <label class="check-item"><input type="checkbox" value="Gestión de Proyectos"> Gestión de Proyectos</label>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-student-interests">Guardar intereses</button>
+        </div>
+      </section>
+
+      <!-- Sección Guardadas -->
+      <section class="card" aria-labelledby="guardadas-heading">
+        <h2 id="guardadas-heading" class="card-title">Guardadas</h2>
+
+        <ul class="saved-list">
+          <li class="saved-item">
+            <div class="saved-info">
+              <h3 class="saved-title">Practicante TI</h3>
+              <p class="deadline-alert">Cierra en 3 días</p>
+              <p class="reminder-status" id="rem-status-1" aria-live="polite"></p>
+            </div>
+            <button
+              type="button"
+              class="bell-toggle-btn"
+              data-reminder-target="rem-status-1"
+              data-job="Practicante TI"
+              aria-pressed="false"
+              aria-label="Activar recordatorio para Practicante TI"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+            </button>
+          </li>
+
+          <li class="saved-item">
+            <div class="saved-info">
+              <h3 class="saved-title">Asistente de Marketing</h3>
+              <p class="deadline-alert">Cierra en 5 días</p>
+              <p class="reminder-status" id="rem-status-2" aria-live="polite"></p>
+            </div>
+            <button
+              type="button"
+              class="bell-toggle-btn"
+              data-reminder-target="rem-status-2"
+              data-job="Asistente de Marketing"
+              aria-pressed="false"
+              aria-label="Activar recordatorio para Asistente de Marketing"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija azul marino -->
+    <nav class="bottom-nav" aria-label="Navegación principal móvil">
+      <button type="button" class="bottom-nav-item is-active" aria-current="page" aria-label="Inicio">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Buscar">
+        <span class="nav-icon" aria-hidden="true">🔍</span>
+        <span>Buscar</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Guardadas">
+        <span class="nav-icon" aria-hidden="true">🔖</span>
+        <span>Guardadas</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Aprender">
+        <span class="nav-icon" aria-hidden="true">🎓</span>
+        <span>Aprender</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Perfil">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>

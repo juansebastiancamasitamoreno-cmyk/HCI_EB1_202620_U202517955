@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo – Profesionales con experiencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-desktop">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado común -->
+  <header class="site-header site-header-desktop" role="banner">
+    <div class="header-top header-desktop-inner">
+      <a href="index.html" class="brand" aria-label="Conecta Empleo, inicio">
+        <svg class="icon-brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/>
+        </svg>
+        <span class="brand-name">Conecta Empleo</span>
+      </a>
+
+      <!-- Pestañas de navegación entre segmentos -->
+      <nav class="segment-tabs segment-tabs-desktop" aria-label="Navegación por perfil de usuario">
+        <a href="index.html" class="segment-tab">Estudiante</a>
+        <a href="profesional.html" class="segment-tab is-active" aria-current="page">Profesional</a>
+        <a href="cambio-sector.html" class="segment-tab">Cambio de sector</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-header-bell" aria-label="Notificaciones, 1 actualización de postulación">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="avatar-btn" aria-label="Perfil de usuario: Diego Mendoza">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2316A34A'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='15' font-weight='bold'%3EDM%3C/text%3E%3C/svg%3E"
+            alt="Avatar de Diego Mendoza"
+            width="36"
+            height="36"
+          >
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="desktop-layout">
+    <!-- Menú lateral izquierdo azul marino -->
+    <aside class="sidebar" aria-label="Menú lateral profesional">
+      <nav aria-label="Secciones de la cuenta profesional">
+        <ul class="sidebar-list">
+          <li><a href="#inicio" class="sidebar-link">Inicio</a></li>
+          <li><a href="#ofertas" class="sidebar-link">Ofertas</a></li>
+          <li><a href="#comparador" class="sidebar-link is-active" aria-current="page">Comparador</a></li>
+          <li><a href="#mis-postulaciones" class="sidebar-link">Mis postulaciones</a></li>
+          <li><a href="#mi-perfil" class="sidebar-link">Mi perfil</a></li>
+          <li><a href="#configuracion" class="sidebar-link">Configuración</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Contenido principal escritorio -->
+    <main id="contenido-principal" class="desktop-main">
+      <header class="page-intro" id="comparador">
+        <h1 class="page-title">Comparador de ofertas (3)</h1>
+        <p class="page-subtitle">Compara condiciones y elige la mejor opción</p>
+      </header>
+
+      <div class="desktop-grid">
+        <!-- Tabla comparativa -->
+        <section class="card table-card" aria-labelledby="tabla-comparativa-heading">
+          <h2 id="tabla-comparativa-heading" class="sr-only">Tabla comparativa de tres ofertas laborales</h2>
+          <div class="table-wrapper">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col" class="col-highlight">
+                    Oferta A
+                    <span class="best-badge">Mejor ajuste</span>
+                  </th>
+                  <th scope="col">Oferta B</th>
+                  <th scope="col">Oferta C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sueldo</th>
+                  <td class="col-highlight"><strong>S/ 5 000</strong></td>
+                  <td>S/ 4 800</td>
+                  <td>S/ 5 200</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modalidad</th>
+                  <td class="col-highlight">Híbrido</td>
+                  <td>Remoto</td>
+                  <td>Presencial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ubicación</th>
+                  <td class="col-highlight">Lima</td>
+                  <td>Lima</td>
+                  <td>Lima</td>
+                </tr>
+                <tr>
+                  <th scope="row">Beneficios</th>
+                  <td class="col-highlight">EPS</td>
+                  <td>EPS + Bono</td>
+                  <td>EPS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Crecimiento</th>
+                  <td class="col-highlight"><strong>Alto</strong></td>
+                  <td>Medio</td>
+                  <td>Alto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tarjeta Compatibilidad IA + Postulación -->
+        <section class="card card-ai" aria-labelledby="compatibilidad-heading">
+          <div class="ai-badge-row">
+            <span class="ai-badge">🤖 Sugerido por IA</span>
+            <button
+              type="button"
+              class="link-btn"
+              id="btn-pro-why"
+              aria-expanded="false"
+              aria-controls="pro-why-panel"
+            >
+              ¿Por qué?
+            </button>
+          </div>
+
+          <div class="card-header-row">
+            <h2 id="compatibilidad-heading" class="card-title">
+              🤖 Compatibilidad (IA) <span id="compat-percent-text">85%</span>
+            </h2>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            id="compat-progressbar"
+            aria-labelledby="compatibilidad-heading"
+            aria-valuenow="85"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" id="compat-progress-fill" style="width: 85%;"></div>
+          </div>
+
+          <ul class="req-list">
+            <li class="req-item req-ok">✔ Inglés</li>
+            <li class="req-item req-missing" id="req-pmp-item">✖ PMP (indispensable)</li>
+          </ul>
+
+          <div class="alert-box" id="compat-alert" role="alert">
+            ⚠ No cumples 1 requisito
+          </div>
+
+          <div id="pro-why-panel" class="info-box" hidden>
+            <p><strong>Criterios evaluados por la IA:</strong> Se comparó tu experiencia laboral (6 años), nivel de inglés avanzado y certificaciones registradas frente a los requisitos de la Oferta A.</p>
+          </div>
+
+          <div class="inline-actions-row">
+            <button
+              type="button"
+              class="link-btn"
+              id="btn-fix-data"
+              aria-expanded="false"
+              aria-controls="fix-data-panel"
+            >
+              Corregir mis datos
+            </button>
+          </div>
+
+          <div id="fix-data-panel" class="inline-panel" hidden>
+            <p class="panel-title">Actualiza tus certificaciones:</p>
+            <label class="check-item">
+              <input type="checkbox" id="chk-has-pmp">
+              Sí tengo PMP
+            </label>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Postulación con confirmación -->
+          <div class="apply-box">
+            <label class="check-item apply-check">
+              <input type="checkbox" id="chk-confirm-apply">
+              Confirmar postulación
+            </label>
+
+            <button type="button" class="btn btn-primary btn-full" id="btn-apply">
+              Postular
+            </button>
+
+            <p id="apply-warning" class="feedback-msg feedback-error" role="alert" hidden></p>
+
+            <div id="apply-confirm-panel" class="inline-panel confirm-panel" hidden>
+              <p class="panel-title">¿Confirmas el envío de tu postulación a Oferta A?</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-send">Sí, enviar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-send">Cancelar</button>
+              </div>
+            </div>
+
+            <div id="apply-success-banner" class="success-box" role="status" aria-live="polite" hidden>
+              Postulación registrada #CE-1024 – 07/12
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sección Mis postulaciones -->
+      <section class="card" id="mis-postulaciones" aria-labelledby="postulaciones-heading">
+        <div class="card-header-row">
+          <h2 id="postulaciones-heading" class="card-title">Mis postulaciones</h2>
+          <span class="sub-tag">Oferta A – Jefe de Proyectos TI</span>
+        </div>
+
+        <ol class="stepper" aria-label="Estado de tu postulación">
+          <li class="step is-done">
+            <span class="step-dot" aria-hidden="true">✔</span>
+            <span class="step-label">Enviada ✔</span>
+          </li>
+          <li class="step is-done">
+            <span class="step-dot" aria-hidden="true">✔</span>
+            <span class="step-label">Revisión ✔</span>
+          </li>
+          <li class="step">
+            <span class="step-dot" aria-hidden="true">○</span>
+            <span class="step-label">Entrevista ○</span>
+          </li>
+          <li class="step">
+            <span class="step-dot" aria-hidden="true">○</span>
+            <span class="step-label">Resultado ○</span>
+          </li>
+        </ol>
+
+        <div class="success-box" id="registered-summary-box">
+          Registrada: #CE-1024 · Enviada: 07/12
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>

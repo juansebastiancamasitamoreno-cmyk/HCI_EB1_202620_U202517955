@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo – Cambio de sector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-mobile page-accessible">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="mobile-shell">
+    <!-- Encabezado común -->
+    <header class="site-header" role="banner">
+      <div class="header-top">
+        <a href="index.html" class="brand" aria-label="Conecta Empleo, inicio">
+          <svg class="icon-brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/>
+          </svg>
+          <span class="brand-name">Conecta Empleo</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-header-bell" aria-label="Notificaciones">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+          <button type="button" class="avatar-btn" aria-label="Perfil de usuario: Rosa Quispe">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2316A34A'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='15' font-weight='bold'%3ERQ%3C/text%3E%3C/svg%3E"
+              alt="Avatar de Rosa Quispe"
+              width="36"
+              height="36"
+            >
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas de navegación entre segmentos -->
+      <nav class="segment-tabs" aria-label="Navegación por perfil de usuario">
+        <a href="index.html" class="segment-tab">Estudiante</a>
+        <a href="profesional.html" class="segment-tab">Profesional</a>
+        <a href="cambio-sector.html" class="segment-tab is-active" aria-current="page">Cambio de sector</a>
+      </nav>
+    </header>
+
+    <!-- Barra de accesibilidad funcional -->
+    <section class="a11y-bar" aria-label="Herramientas de accesibilidad">
+      <span class="a11y-label">Accesibilidad:</span>
+      <div class="a11y-controls">
+        <button type="button" class="a11y-btn" id="btn-font-up" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" class="a11y-btn" id="btn-font-down" aria-label="Disminuir tamaño de letra">A-</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false" aria-label="Activar o desactivar alto contraste">◐</button>
+        <button type="button" class="a11y-btn" id="btn-speak" aria-pressed="false" aria-label="Leer contenido en voz alta">🔊</button>
+      </div>
+    </section>
+
+    <main id="contenido-principal" class="mobile-main">
+      <h1 class="page-title-mobile">Explora un nuevo sector paso a paso</h1>
+
+      <!-- Asistente de voz IA -->
+      <section class="card card-ai" aria-labelledby="voz-heading">
+        <div class="ai-badge-row">
+          <span class="ai-badge">🤖 Sugerido por IA</span>
+        </div>
+        <h2 id="voz-heading" class="sr-only">Asistente por voz y texto</h2>
+
+        <button type="button" class="btn btn-primary btn-voice-hero" id="btn-ask-voice" aria-label="Pregúntame por voz para explorar sectores, cargos y requisitos">
+          <span class="mic-circle" aria-hidden="true">🎤</span>
+          <span class="voice-hero-text">
+            <strong>PREGÚNTAME</strong>
+            <small>Explora sectores, cargos y requisitos</small>
+          </span>
+        </button>
+
+        <div class="btn-row voice-secondary-actions">
+          <button type="button" class="btn btn-outline" id="btn-voice-pause">Pausar</button>
+          <button type="button" class="btn btn-outline" id="btn-voice-write" aria-expanded="false" aria-controls="voice-write-panel">Escribir</button>
+        </div>
+
+        <div id="voice-write-panel" class="inline-panel" hidden>
+          <form id="voice-write-form">
+            <label for="voice-text-input" class="panel-title">Escribe tu pregunta:</label>
+            <input
+              type="text"
+              id="voice-text-input"
+              class="text-input"
+              placeholder="Ej. ¿Qué hace un asistente de logística?"
+              required
+            >
+            <button type="submit" class="btn btn-primary btn-sm">Enviar pregunta</button>
+          </form>
+        </div>
+
+        <div id="voice-output" class="voice-output" role="region" aria-live="polite" hidden>
+          <p id="voice-status" class="voice-status"></p>
+          <p id="voice-transcript" class="voice-transcript" hidden></p>
+          <div id="voice-answer" class="info-box" hidden></div>
+        </div>
+      </section>
+
+      <!-- Tus habilidades actuales -->
+      <section class="card" aria-labelledby="habilidades-heading">
+        <h2 id="habilidades-heading" class="card-title">Tus habilidades actuales</h2>
+
+        <div class="chip-group" id="skills-container" role="list" aria-label="Lista de tus habilidades actuales">
+          <span class="skill-chip" role="listitem">
+            Ventas
+            <button type="button" class="chip-remove" aria-label="Quitar habilidad Ventas">✕</button>
+          </span>
+          <span class="skill-chip" role="listitem">
+            Atención al cliente
+            <button type="button" class="chip-remove" aria-label="Quitar habilidad Atención al cliente">✕</button>
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline btn-full"
+          id="btn-show-add-skill"
+          aria-expanded="false"
+          aria-controls="add-skill-form"
+        >
+          + Añadir habilidad
+        </button>
+
+        <form id="add-skill-form" class="inline-panel" hidden>
+          <label for="new-skill-input" class="panel-title">Nueva habilidad:</label>
+          <div class="inline-input-row">
+            <input type="text" id="new-skill-input" class="text-input" placeholder="Ej. Inventarios, Caja, Excel" required>
+            <button type="submit" class="btn btn-primary btn-sm">Añadir</button>
+          </div>
+        </form>
+        <p id="skills-feedback" class="status-note" aria-live="polite"></p>
+      </section>
+
+      <!-- Sectores compatibles (IA) -->
+      <section class="card card-ai" aria-labelledby="sectores-heading">
+        <div class="ai-badge-row">
+          <span class="ai-badge">🤖 Sugerido por IA</span>
+        </div>
+        <h2 id="sectores-heading" class="card-title">🤖 Sectores compatibles (IA)</h2>
+
+        <ul class="sector-list">
+          <li class="sector-item">
+            <div class="sector-row">
+              <strong>Logística</strong>
+              <span class="percent-badge">78%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Compatibilidad con Logística" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 78%;"></div>
+            </div>
+            <button
+              type="button"
+              class="link-btn"
+              id="btn-sector-why"
+              aria-expanded="false"
+              aria-controls="sector-why-panel"
+            >
+              ¿Por qué?
+            </button>
+            <div id="sector-why-panel" class="info-box" hidden>
+              <p>Tus habilidades en <strong>Ventas</strong> y <strong>Atención al cliente</strong> son muy valoradas en coordinación de pedidos, control de despacho y trato con proveedores.</p>
+            </div>
+          </li>
+
+          <li class="sector-item">
+            <div class="sector-row">
+              <span class="sector-name-wrap">
+                <strong>Servicio al cliente TI</strong>
+                <button
+                  type="button"
+                  class="info-icon-btn"
+                  id="btn-ti-info"
+                  aria-expanded="false"
+                  aria-controls="ti-info-panel"
+                  aria-label="¿Qué significa TI?"
+                >
+                  ⓘ
+                </button>
+              </span>
+              <span class="percent-badge">72%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Compatibilidad con Servicio al cliente TI" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 72%;"></div>
+            </div>
+            <div id="ti-info-panel" class="info-box" hidden>
+              <p><strong>TI = Tecnologías de la Información.</strong> Incluye soporte a usuarios, ayuda con programas o sistemas y resolución de consultas técnicas básicas.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Mis datos y privacidad -->
+      <section class="card" aria-labelledby="privacidad-heading">
+        <h2 id="privacidad-heading" class="card-title">Mis datos y privacidad</h2>
+
+        <div class="switch-row">
+          <span id="privacy-label" class="switch-label">CV visible: solo empresas a las que postulo</span>
+          <button
+            type="button"
+            role="switch"
+            id="btn-privacy-switch"
+            class="switch-btn is-on"
+            aria-checked="true"
+            aria-labelledby="privacy-label"
+          >
+            <span class="switch-knob" aria-hidden="true"></span>
+            <span class="sr-only">Cambiar visibilidad del CV</span>
+          </button>
+        </div>
+        <p id="privacy-status" class="feedback-msg feedback-success" role="status" aria-live="polite">
+          Activado (ON): Solo las empresas a las que postules podrán ver tu CV.
+        </p>
+      </section>
+
+      <!-- Ajustar recomendaciones -->
+      <section class="card" aria-label="Personalizar recomendaciones">
+        <button
+          type="button"
+          class="btn btn-primary btn-full"
+          id="btn-adjust-recs"
+          aria-expanded="false"
+          aria-controls="adjust-recs-panel"
+        >
+          Ajustar recomendaciones
+        </button>
+
+        <div id="adjust-recs-panel" class="inline-panel" hidden>
+          <p class="panel-title">Elige los temas que más te interesan:</p>
+          <div class="checkbox-list">
+            <label class="check-item"><input type="checkbox" checked value="Logística y almacén"> Logística y almacén</label>
+            <label class="check-item"><input type="checkbox" checked value="Atención al cliente digital"> Atención al cliente digital</label>
+            <label class="check-item"><input type="checkbox" value="Administración básica"> Administración básica</label>
+            <label class="check-item"><input type="checkbox" value="Soporte técnico inicial"> Soporte técnico inicial</label>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-save-recs">Guardar preferencias</button>
+        </div>
+        <p id="recs-feedback" class="feedback-msg feedback-success" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija azul marino -->
+    <nav class="bottom-nav" aria-label="Navegación principal móvil">
+      <button type="button" class="bottom-nav-item" aria-label="Inicio">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Buscar">
+        <span class="nav-icon" aria-hidden="true">🔍</span>
+        <span>Buscar</span>
+      </button>
+      <button type="button" class="bottom-nav-item is-active" aria-current="page" aria-label="Explorar">
+        <span class="nav-icon" aria-hidden="true">🧭</span>
+        <span>Explorar</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Guardadas">
+        <span class="nav-icon" aria-hidden="true">🔖</span>
+        <span>Guardadas</span>
+      </button>
+      <button type="button" class="bottom-nav-item" aria-label="Perfil">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
